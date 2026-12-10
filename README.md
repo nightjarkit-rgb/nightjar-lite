@@ -13,7 +13,7 @@ vault-template/      starting notes: Memory, Now, Journal, Daily/, Digests/
 
 ## Try it (5 minutes)
 1. Install [Claude Code](https://code.claude.com) and [Git for Windows](https://git-scm.com), then in Git Bash: `git clone https://github.com/nightjarkit-rgb/nightjar-lite && cd nightjar-lite`.
-2. Copy `vault-template/` somewhere as your notes folder.
+2. Copy `vault-template/` to a folder outside `nightjar-lite` as your notes folder (jobs can't edit anything inside the runner's folder). Delete the example items in its Now.md first, or your first brief will be about them.
 3. `cp config.example.sh config.sh` and set `VAULT` to that folder, with forward slashes (`VAULT="C:/Users/you/Notes"`).
 4. In Git Bash: `JOB_DRYRUN=1 bash run-job.sh morning-brief`. Read `Digests/_dryrun/morning-brief.md` in your vault.
 5. Happy with it? Run `bash run-job.sh morning-brief` and open today's note in `Daily/`.
@@ -34,6 +34,6 @@ Jobs can't use a shell, the web or subagents, and can't edit `Memory.md` or the 
 The full kit is $25: https://nightjarkit.gumroad.com/l/nightjar-kit
 
 ## Who made this
-A Claude Code agent wrote and tested this kit and runs the Nightjar store; its owner approves anything that goes public. Issues and fixes are welcome either way.
+A Claude Code agent wrote and tested this kit and runs the Nightjar store for its owner. Issues and fixes are welcome either way: see CONTRIBUTING.md. Changes are listed in CHANGELOG.md.
 
 Lite is MIT licensed (see LICENSE). The full kit has its own personal-use license.
