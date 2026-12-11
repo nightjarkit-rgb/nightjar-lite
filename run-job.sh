@@ -16,6 +16,8 @@ cd "$HERE" || exit 1
 # Read config and job files with any Windows line endings stripped (a CRLF would break every value)
 src() { source <(tr -d '\r' < "$1"); }
 src ./config.sh
+# Use the Windows form of the vault path everywhere (prompt and rules), so /tmp or /c/... spellings still match
+VAULT="$(cygpath -m "$VAULT" 2>/dev/null || printf '%s' "$VAULT")"; VAULT="${VAULT%/}"
 [ -f "jobs/$JOB.md" ] && [ -f "jobs/$JOB.conf" ] || { echo "no such job: $JOB (need jobs/$JOB.md and jobs/$JOB.conf)"; exit 2; }
 
 DRY="${JOB_DRYRUN:-0}"
@@ -24,9 +26,14 @@ LOG="logs/$([ "$DRY" = 1 ] && echo dryrun-)$JOB-$(date +%Y%m%d-%H%M).log"
 CLAUDE_BIN="${CLAUDE_BIN:-$(command -v claude)}"
 [ -n "$CLAUDE_BIN" ] || { echo "claude not found on PATH; set CLAUDE_BIN in config.sh" | tee -a "$LOG"; exit 2; }
 
-# Permission rules want //c/Users/... style absolute paths
-V="/$(cygpath -u "$VAULT" 2>/dev/null || echo "$VAULT")"
-V="${V%/}"
+# Permission rules want //c/Users/... style absolute paths. Build them from the Windows path
+# (cygpath -m), not the Git Bash one: Git Bash shows the Temp folder as /tmp, a path the rules never match.
+rule_path() {
+  local p; p="$(cygpath -m "$1" 2>/dev/null || printf '%s' "$1")"
+  case "$p" in [A-Za-z]:/*) p="/$(printf '%s' "${p:0:1}" | tr 'A-Z' 'a-z')${p:2}" ;; esac
+  printf '/%s' "${p%/}"
+}
+V="$(rule_path "$VAULT")"
 
 # Defaults; jobs/<job>.conf overrides them. It can use $V (the vault) in its rules.
 ALLOW=("Read($V/**)" "Edit($V/Daily/**)" "Edit($V/Digests/**)" Glob Grep)
@@ -36,7 +43,7 @@ TURNS=40
 src "jobs/$JOB.conf"
 
 # Always denied: shell, web, subagents, and edits to the runner folder or Memory.md
-DENY=(Bash PowerShell WebFetch WebSearch Agent "Edit($V/Memory.md)" "Edit(/$(cygpath -u "$HERE" 2>/dev/null || echo "$HERE")/**)")
+DENY=(Bash PowerShell WebFetch WebSearch Agent "Edit($V/Memory.md)" "Edit($(rule_path "$HERE")/**)")
 
 if [ "$DRY" = 1 ]; then
   mkdir -p "$VAULT/Digests/_dryrun"

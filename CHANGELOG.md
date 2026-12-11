@@ -4,6 +4,12 @@ All notable changes to Nightjar lite. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-11
+
+### Fixed
+- Every Read was denied when the notes folder sat in the Windows Temp folder, which Git Bash calls `/tmp`. The runner now turns `VAULT` into its Windows form before building the prompt and the permission rules, so both always name the same path, whether `VAULT` is written as `C:/...`, `/c/...` or `/tmp/...`. Nothing to change in config.sh.
+- NOTES.md now says the morning brief edits `Daily/` only; `Digests/_dryrun/` is for dry runs. Its note 3 also shows the rules built from the Windows path, as the runner now does. Its opening line no longer claims an owner approval.
+
 ## [0.1.0] - 2026-12-09
 
 First tagged release. Everything that was on `main` before it is part of this version.
