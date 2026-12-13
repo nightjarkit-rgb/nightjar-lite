@@ -4,6 +4,13 @@ All notable changes to Nightjar lite. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
+### Added
+- A Claude Code plugin. `/nightjar-lite:morning-brief` writes the same morning brief from inside a session, and `/nightjar-lite:morning-brief dry` writes it to `Digests/_dryrun/` instead. The notes folder comes from the plugin's "Notes folder" setting, an argument, or the folder Claude Code starts in. It reads only the notes the brief needs and writes only today's daily note.
+- `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, so `claude plugin marketplace add nightjarkit-rgb/nightjar-lite` and `claude plugin install nightjar-lite@nightjarkit` work.
+- README: "Use it as a Claude Code plugin", with the install commands and what the plugin reads, writes and sends.
+
 ## [0.1.1] - 2026-12-11
 
 ### Fixed
