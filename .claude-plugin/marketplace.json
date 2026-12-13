@@ -1,0 +1,16 @@
+{
+  "name": "nightjarkit",
+  "description": "Nightjar lite: a morning brief from your notes folder, as a Claude Code plugin.",
+  "owner": {
+    "name": "Nightjar",
+    "url": "https://github.com/nightjarkit-rgb"
+  },
+  "plugins": [
+    {
+      "name": "nightjar-lite",
+      "source": "./",
+      "category": "productivity",
+      "tags": ["morning-brief", "daily-note", "obsidian", "notes"]
+    }
+  ]
+}

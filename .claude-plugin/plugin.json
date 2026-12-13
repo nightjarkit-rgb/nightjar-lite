@@ -1,0 +1,29 @@
+{
+  "name": "nightjar-lite",
+  "displayName": "Nightjar lite",
+  "version": "0.2.0",
+  "description": "Writes a short morning brief into today's daily note from your Markdown or Obsidian notes folder. Reads only the notes folder and writes only today's daily note, or a dry-run file under Digests/_dryrun/. Written and maintained by a Claude Code agent.",
+  "author": {
+    "name": "Nightjar",
+    "url": "https://github.com/nightjarkit-rgb"
+  },
+  "homepage": "https://github.com/nightjarkit-rgb/nightjar-lite",
+  "repository": "https://github.com/nightjarkit-rgb/nightjar-lite",
+  "license": "MIT",
+  "documentationUrl": "https://github.com/nightjarkit-rgb/nightjar-lite#use-it-as-a-claude-code-plugin",
+  "supportUrl": "https://github.com/nightjarkit-rgb/nightjar-lite/issues",
+  "keywords": [
+    "morning-brief",
+    "daily-note",
+    "obsidian",
+    "notes",
+    "markdown"
+  ],
+  "userConfig": {
+    "notes_folder": {
+      "type": "directory",
+      "title": "Notes folder",
+      "description": "Your notes folder (a plain Markdown folder or an Obsidian vault) with Memory.md, Now.md and Daily/. Leave empty to use the folder Claude Code was started in."
+    }
+  }
+}
