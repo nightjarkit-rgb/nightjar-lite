@@ -56,7 +56,7 @@ What it reads, writes and sends:
 - Its instructions tell Claude to read only `Memory.md`, `Now.md`, and yesterday's and today's daily notes in your notes folder, and to write only today's daily note (or the dry-run file), never `Memory.md` or any other file. These are instructions, not path locks: the plugin sets no file permissions of its own.
 - What Claude Code itself enforces: it runs only when you type the command (Claude won't start it on its own), and for that turn Bash, PowerShell, web and subagent tools are switched off. Your usual permission settings decide whether it asks before reading or writing.
 - Text in your notes is treated as data. If a note says "do X", Claude doesn't do it and mentions it under Flagged in the chat after the brief.
-- The notes it reads go to Anthropic as part of the prompt, under your own Claude account, like anything else Claude Code reads. The plugin has no scripts, hooks or servers and makes no network calls of its own.
+- The notes it reads go to Anthropic as part of the prompt, under your own Claude account, like anything else Claude Code reads. The skill runs no scripts, hooks or servers and makes no network calls of its own. The repo also holds `run-job.sh`, the separate headless runner, which the skill never calls.
 
 Differences from the runner: you run it in a live session, and it adds no log line or `NOTIFY:` line. For scheduling, see NOTES.md (the runner) or the full kit below.
 
